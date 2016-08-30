@@ -32,3 +32,39 @@ RUR.vis_robot.set_trace_style("thick")
 repeat(jump, 5)
 move()
 ```
+
+Python 物件導向簡介: http://reeborg.ca/docs/oop_py_en/
+
+有關 verify() 函式, 以下為參考用的 Javascript 程式碼:
+
+```
+// English version - as it existed when this page was written
+verify = function(test) {
+    var reeborg, robots, world, tokens, orientation;
+    var east, East, west, West, north, North, south, South;
+    var js_test;
+    east = East = RUR.EAST;
+    west = West = RUR.WEST;
+    north = North = RUR.NORTH;
+    south = South = RUR.SOUTH;
+    world = RUR.current_world;
+    robots = world.robots;
+    reeborg = robots[0];
+    tokens = reeborg.tokens;
+    orientation = reeborg.orientation;
+
+    // if language is Python ... require spaces around logical operators to simplify
+    js_test = test.replace(/ and /g, '&&');
+    js_test = js_test.replace(/ or /g, '||');
+    js_test = js_test.replace(/ not /g, '!');
+    // True and False should not necessary to use ... but just in case
+    js_test = js_test.replace(/False/g, 'false');
+    js_test = js_test.replace(/True/g, 'true');
+
+    if (eval(js_test)){
+        return;
+    }
+    throw ReeborgError("Failed: <br>"+test);
+};
+```
+
