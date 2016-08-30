@@ -1,0 +1,34 @@
+將機器人行走的 trace 樣式設為 thick, 樣式內定為 default, 若希望不留下 track 則設為 none
+
+```
+RUR.vis_robot.set_trace_style("thick") 
+move()
+```
+
+定義函式, 且輸入變數為函式 (<a href="https://mdecourse.github.io/reeborg2016/reeborg.html?proglang=python-en&world=%7B%0A%20%20%22robots%22%3A%20%5B%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22x%22%3A%201%2C%0A%20%20%20%20%20%20%22y%22%3A%201%2C%0A%20%20%20%20%20%20%22tokens%22%3A%20%22infinite%22%2C%0A%20%20%20%20%20%20%22_prev_x%22%3A%201%2C%0A%20%20%20%20%20%20%22_prev_y%22%3A%201%2C%0A%20%20%20%20%20%20%22_prev_orientation%22%3A%200%2C%0A%20%20%20%20%20%20%22objects%22%3A%20%7B%7D%2C%0A%20%20%20%20%20%20%22_orientation%22%3A%200%0A%20%20%20%20%7D%0A%20%20%5D%2C%0A%20%20%22walls%22%3A%20%7B%0A%20%20%20%20%222%2C1%22%3A%20%5B%0A%20%20%20%20%20%20%22east%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%224%2C1%22%3A%20%5B%0A%20%20%20%20%20%20%22east%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%226%2C1%22%3A%20%5B%0A%20%20%20%20%20%20%22east%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%228%2C1%22%3A%20%5B%0A%20%20%20%20%20%20%22east%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%2210%2C1%22%3A%20%5B%0A%20%20%20%20%20%20%22east%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%2212%2C1%22%3A%20%5B%0A%20%20%20%20%20%20%22east%22%0A%20%20%20%20%5D%0A%20%20%7D%2C%0A%20%20%22goal%22%3A%20%7B%0A%20%20%20%20%22position%22%3A%20%7B%0A%20%20%20%20%20%20%22x%22%3A%2012%2C%0A%20%20%20%20%20%20%22y%22%3A%201%0A%20%20%20%20%7D%0A%20%20%7D%2C%0A%20%20%22small_tiles%22%3A%20false%2C%0A%20%20%22rows%22%3A%2012%2C%0A%20%20%22cols%22%3A%2014%0A%7D&editor=%23%20%E5%AE%9A%E7%BE%A9%20jump%20%E5%87%BD%E5%BC%8F%2C%20%E7%94%A8%E4%BE%86%E8%B7%B3%E8%BA%8D%E4%B8%80%E5%B1%A4%E9%9A%9C%E7%A4%99%0Adef%20jump()%3A%0A%20%20%20%20move()%0A%20%20%20%20turn_left()%0A%20%20%20%20move()%0A%20%20%20%20repeat(turn_left%2C%203)%0A%20%20%20%20move()%0A%20%20%20%20repeat(turn_left%2C%203)%0A%20%20%20%20move()%0A%20%20%20%20turn_left()%0A%0A%23%20%E5%AE%9A%E7%BE%A9%20repeat%20%E5%87%BD%E5%BC%8F%2C%20%E4%B8%94%E7%AC%AC1%E5%80%8B%E8%BC%B8%E5%85%A5%E8%AE%8A%E6%95%B8%E7%82%BA%E5%87%BD%E5%BC%8F%0Adef%20repeat(fun%2C%20num)%3A%0A%20%20%20%20for%20i%20in%20range(num)%3A%0A%20%20%20%20%20%20%20%20%23%20%E5%91%BC%E5%8F%AB%E8%BC%B8%E5%85%A5%E5%87%BD%E5%BC%8F%E5%9F%B7%E8%A1%8C%0A%20%20%20%20%20%20%20%20fun()%0A%0A%23%20%E7%84%A1%E9%9C%80%E6%80%9D%E8%80%83%2C%20%E5%BF%AB%E9%80%9F%E5%9F%B7%E8%A1%8C%E5%8B%95%E4%BD%9C%0Athink(0)%0A%23%20%E5%B0%87%20trace%20%E6%A0%BC%E5%BC%8F%E8%A8%AD%E7%82%BA%20thick%0ARUR.vis_robot.set_trace_style(%22thick%22)%0Arepeat(jump%2C%205)%0Amove()&library=">執行下列範例</a>):
+
+```
+# 定義 jump 函式, 用來跳躍一層障礙
+def jump():
+    move()
+    turn_left()
+    move()
+    repeat(turn_left, 3)
+    move()
+    repeat(turn_left, 3)
+    move()
+    turn_left()
+
+# 定義 repeat 函式, 且第1個輸入變數為函式
+def repeat(fun, num):
+    for i in range(num):
+        # 呼叫輸入函式執行
+        fun()
+
+# 無需思考, 快速執行動作
+think(0)
+# 將 trace 格式設為 thick
+RUR.vis_robot.set_trace_style("thick")
+repeat(jump, 5)
+move()
+```
