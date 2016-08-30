@@ -68,3 +68,103 @@ verify = function(test) {
 };
 ```
 
+建立機器人 robot: robot = UsedRobot(3, 5, 'E', 0), 在 x = 3, y = 5 的位置建立一個面向東方且沒有代幣的 robot
+
+UsedRobot((x, y, orientation, tokens) 其中 (x, y) 為機器人所在座標, orientation 可以是 "E", "W", "S", "N" 其中之一, tokens 則是所攜帶的代幣個數.
+
+假設利用 robot = UsedRobot(3, 5, 'E', 0) 建立機器人 robot, 則 robot 所在位置為 (robot.body.x, robot.body.y)
+
+其他 robot 所具備的函式與屬性 (以 dir(robot) 取得):
+
+```
+robot = UsedRobot(3, 5, 'E', 0)
+ 
+print(dir(robot))
+```
+
+得到下列結果, 表示 robot 可用的方法:
+
+['__bases__', '__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__le__', '__lt__', '__module__', '__name__', '__ne__', '__new__', '__or__', '__repr__', '__setattr__', '__str__', '__subclasshook__', 'at_goal', 'body', 'build_wall', 'carries_object', 'front_is_clear', 'is_facing_north', 'move', 'object_here', 'put', 'right_is_clear', 'set_model', 'set_trace_color', 'set_trace_style', 'take', 'turn_left', 'wall_in_front', 'wall_on_right']
+
+world 的格式為 .json
+
+```
+{
+  "robots": [
+    {
+      "x": 1,
+      "y": 1,
+      "orientation": 0,
+      "_prev_x": 1,
+      "_prev_y": 1,
+      "_prev_orientation": 0
+    }
+  ],
+  "walls": {},
+  "description": "",
+  "small_tiles": false,
+  "rows": 12,
+  "cols": 14,
+  "objects": {
+    "3,1": {
+      "token": 1
+    }
+  }
+}
+```
+
+機器人只能往前走
+
+move() 向前移動一步
+
+機器人只能向左轉
+
+turn_left() 向左轉
+
+UsedRobot() 建立 robot
+
+機器人可以感測前方與右方是否有障礙物
+
+front_is_clear() 前方沒有障礙
+
+right_is_clear() 右方沒有障礙
+
+機器人可以知道是否面向北
+
+is_facing_north() 面向北
+
+done() 完成
+
+put() 放下呼叫器
+
+take() 拿起呼叫器
+
+shape_here()
+
+select_world() 選擇環境
+
+token_here() 這裡有代幣
+
+has_token() 有代幣
+
+at_goal() 達陣
+
+at_goal_orientation() 達陣時方位
+
+build_wall() 築牆
+
+think() 思考 0-10000 milliseconds
+
+pause() 暫停
+
+remove_robot() 除去 robot
+
+repeat() 重複
+
+side_view() 側視
+
+top_view() 上視
+
+write() 寫出
+
+Reeborg 機器人<a href="http://www.cmsimply.com/get_page?heading=Reeborg%20%E6%A9%9F%E5%99%A8%E4%BA%BA">其他參考指令</a>
