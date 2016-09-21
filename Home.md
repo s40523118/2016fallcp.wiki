@@ -7,3 +7,9 @@ Welcome to the 2016fallcp wiki!
 用來建立 Windows 10 環境下跨操作系統的可攜 Python3 程式環境主體, Anaconda: https://www.continuum.io/downloads
 
 網際互動式 Delta 3D Printer: https://mdecourse.github.io/2016fallcp/delta/
+
+http://onlywei.github.io/explain-git-with-d3/
+
+https://github.com/jgm/gitit
+
+<a href="http://hackfoldr.org/pycontw2016/https%253A%252F%252Fhackmd.io%252Fs%252FH1ZSFsrf">Python 導入系統軟體教學</a>
