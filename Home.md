@@ -13,3 +13,5 @@ http://onlywei.github.io/explain-git-with-d3/
 https://github.com/jgm/gitit
 
 <a href="http://hackfoldr.org/pycontw2016/https%253A%252F%252Fhackmd.io%252Fs%252FH1ZSFsrf">Python 導入系統軟體教學</a>
+
+https://techcrunch.com/2016/05/17/coding-school-42-plans-to-educate-10000-students-in-silicon-valley-for-free/
