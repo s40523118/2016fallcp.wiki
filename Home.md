@@ -1,5 +1,7 @@
 Welcome to the 2016fallcp wiki!
 
+課程導引網誌: http://chiamingyen.github.io/kmolab/blog/tag/2016fallcp.html
+
 利用 Brython-server 建立的網際程式系統: http://8888.kmol.info
 
 利用 Github Pages 建立的 Reeborg 機器人網際程式系統: https://mdecourse.github.io/reeborg2016/reeborg.html
